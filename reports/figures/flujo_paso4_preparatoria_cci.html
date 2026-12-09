@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Flujo paso 4</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1920px; background: #d9d9de; font-family: "Avenir Next", "Helvetica Neue", Arial, sans-serif; color: #1d1d1f; }
+  .lamina { width: 1920px; height: 1080px; background: #efeff1; position: relative; overflow: hidden; margin-bottom: 24px; }
+  .abs { position: absolute; }
+  .azul { color: #1f5bc4; font-weight: 600; }
+  .titulo { left: 0; top: 0; width: 1920px; height: 134px; background: #fff; }
+  .titulo h1 { position: absolute; left: 30px; top: 40px; font-size: 52px; font-weight: 400; color: #4a4560; }
+  .titulo h1 small { font-size: 30px; color: #77777f; }
+  .progreso { left: 1036px; top: 40px; width: 404px; height: 50px; background: #b6d3d8; font-size: 22px; display: flex; align-items: center; justify-content: center; }
+  .entrada { background: #f6f6f7; border: 1.5px solid #c9c9cf; border-radius: 10px; text-align: center; font-size: 19px; line-height: 1.25; display: flex; flex-direction: column; justify-content: center; padding: 0 6px; }
+  .entrada span { font-size: 16px; color: #3d3d44; }
+  .cabeza { background: #6f7e99; color: #fff; border-radius: 4px; font-size: 24px; font-weight: 600; text-align: center; display: flex; align-items: center; justify-content: center; line-height: 1.2; padding: 0 10px; }
+  .tarjeta { background: #fff; border-radius: 22px; padding: 20px 12px 12px; text-align: center; font-size: 19px; line-height: 1.3; display: flex; flex-direction: column; justify-content: space-between; }
+  .gris { color: #77777f; }
+  .archivo { background: #e9edf5; border-radius: 10px; padding: 10px 6px; font-size: 18px; line-height: 1.3; color: #3d3d44; }
+  .archivo i { color: #6c6c74; }
+  .chico { font-size: 16px; }
+  .flecha { color: #6f7e99; font-size: 34px; line-height: 1; text-align: center; }
+  .azure { background: #bfe3c9; font-size: 22px; display: flex; align-items: center; justify-content: center; border-radius: 3px; }
+  .local { background: #dcdce2; font-size: 19px; display: flex; align-items: center; justify-content: center; border-radius: 3px; color: #3d3d44; }
+  .barra { background: #6f7e99; color: #fff; font-size: 27px; font-weight: 600; display: flex; align-items: center; justify-content: center; border-radius: 3px; }
+  .panel { background: #fff; border-radius: 16px; }
+  ol.pasos { position: absolute; left: 30px; top: 12px; width: 1430px; font-size: 19.5px; line-height: 1.36; padding-left: 26px; }
+  ol.pasos li { padding-left: 6px; }
+
+  /* Láminas de detalle */
+  .detalle { background: #fff; border-radius: 16px; padding: 14px 20px 10px; font-size: 16.5px; line-height: 1.36; }
+  .detalle h3 { font-size: 15px; letter-spacing: 0.06em; text-transform: uppercase; color: #6f7e99; margin: 11px 0 3px; }
+  .detalle h3:first-child { margin-top: 0; }
+  .detalle ul { padding-left: 20px; }
+  .detalle li { margin-bottom: 2px; }
+  .etiqueta { display: inline-block; border-radius: 4px; padding: 1px 8px; font-size: 14px; font-weight: 600; margin-right: 4px; vertical-align: 1px; }
+  .et-azure { background: #bfe3c9; color: #1f5a30; }
+  .et-local { background: #dcdce2; color: #3d3d44; }
+  .et-mano { background: #f6d9a8; color: #6b4300; }
+  .cifra { background: #f4f5f8; border-left: 4px solid #6f7e99; padding: 6px 10px; margin-top: 8px; font-size: 16px; }
+  code { font-family: "SF Mono", Menlo, monospace; font-size: 0.86em; background: #eef0f4; padding: 0 4px; border-radius: 3px; color: #2b3a57; }
+  table.t { border-collapse: collapse; width: 100%; font-size: 16px; line-height: 1.3; }
+  table.t th { text-align: left; color: #fff; background: #6f7e99; padding: 6px 8px; font-weight: 600; }
+  table.t td { padding: 5px 8px; border-bottom: 1px solid #e2e2e8; vertical-align: top; }
+  table.t td.n { text-align: right; white-space: nowrap; }
+  table.t tr.total td { font-weight: 700; border-bottom: none; background: #f4f5f8; }
+  .alto { color: #1f7a3a; font-weight: 700; }
+  .medio { color: #a86b00; font-weight: 700; }
+  .bajo { color: #77777f; font-weight: 700; }
+  .nota { font-size: 14.5px; color: #6c6c74; }
+</style>
+</head>
+<body>
+
+<!-- ============================================================ -->
+<!-- LÁMINA 1: FLUJO GENERAL                                        -->
+<!-- ============================================================ -->
+<div class="lamina">
+<div class="abs titulo"><h1>4. Preparatoria CCI <small>· flujo general</small></h1></div>
+<div class="abs progreso">100%</div>
+
+<!-- Entradas -->
+<div class="abs entrada" style="left:51px; top:152px; width:270px; height:104px;"><span class="azul" style="font-size:19px;">PDF de la agenda</span><span>data/raw/4. Preparatoria CCI/<br>&lt;fecha&gt;/01. … .pdf</span></div>
+<div class="abs entrada" style="left:664px; top:152px; width:270px; height:104px;"><span class="azul" style="font-size:18px;">Registros previos</span><span>Input CCI (paso 2 e histórico) · Preparación CCI y CFE (CCI-2026/2025) · Insumos Evid+Recom</span></div>
+<div class="abs entrada" style="left:1584px; top:152px; width:270px; height:104px;"><span class="azul" style="font-size:19px;">Logos y diseño CAF</span><span>references/logos_evaluacion_<br>impacto_caf.png</span></div>
+<div class="abs flecha" style="left:171px; top:258px; width:30px;">↓</div>
+<div class="abs flecha" style="left:784px; top:258px; width:30px;">↓</div>
+<div class="abs flecha" style="left:1704px; top:258px; width:30px;">↓</div>
+
+<!-- Cabezas -->
+<div class="abs cabeza" style="left:51px; top:296px; width:270px; height:74px;">04.01 Documentos</div>
+<div class="abs cabeza" style="left:358px; top:296px; width:270px; height:74px;">04.02 Ficha de documentos</div>
+<div class="abs cabeza" style="left:664px; top:296px; width:270px; height:74px;">04.03 Cruce con registros</div>
+<div class="abs cabeza" style="left:971px; top:296px; width:270px; height:74px;">04.04 Alertas y preguntas</div>
+<div class="abs cabeza" style="left:1277px; top:296px; width:270px; height:74px;">04.05 Excel Preparatoria</div>
+<div class="abs cabeza" style="left:1584px; top:296px; width:270px; height:74px;">04.06 PPT Preparatoria</div>
+
+<!-- Tarjetas -->
+<div class="abs tarjeta" style="left:51px; top:382px; width:270px; height:352px;">
+  <div>Lee el texto de cada PDF con marcas de página; si es escaneado, guarda una imagen JPG por página <span class="gris">(huella SHA-256)</span></div>
+  <div class="archivo">Genera<br><span class="azul">documentos.csv</span><br>10 columnas<br><span class="chico"><i>+ carpeta paginas/ (escaneados)</i></span></div>
+</div>
+<div class="abs tarjeta" style="left:358px; top:382px; width:270px; height:352px;">
+  <div>Lee el documento completo y extrae tipo, nombre, país, riesgo, producto, monto, FV, CT, agenda, columna Operación <span class="gris">(con vía de impacto por niveles)</span> y aporte</div>
+  <div class="archivo">Genera<br><span class="azul">fichas.csv</span><br>(+14) 24 columnas</div>
+</div>
+<div class="abs tarjeta" style="left:664px; top:382px; width:270px; height:352px;">
+  <div>Busca cada operación por nombre y país en los registros previos y trae evidencia, recomendaciones, priorización, alertas y preguntas anteriores</div>
+  <div class="archivo">Genera<br><span class="azul">cruce.csv</span><br>(+27) 51 columnas<br><span class="chico"><i>estado: cruce / posible / sin cruce / ajuste manual</i></span></div>
+</div>
+<div class="abs tarjeta" style="left:971px; top:382px; width:270px; height:352px;">
+  <div>Vuelve a leer el documento completo con la ficha y el cruce y redacta alertas, frase de priorización y preguntas</div>
+  <div class="archivo">Genera<br><span class="azul">alertas_preguntas.csv</span><br>(+5) 56 columnas<br><span class="chico"><i>lee también documentos.csv</i></span></div>
+</div>
+<div class="abs tarjeta" style="left:1277px; top:382px; width:270px; height:352px;">
+  <div>Arma una fila por documento con las columnas A–R de la hoja CCI-2026, más Revisar y Archivo fuente</div>
+  <div class="archivo">Genera<br><span class="azul">4. Preparatoria CCI.xlsx</span><br>20 columnas<br><span class="chico"><i>se regenera completo</i></span></div>
+</div>
+<div class="abs tarjeta" style="left:1584px; top:382px; width:270px; height:352px;">
+  <div>Resume cada operación de la sesión más reciente y dibuja agenda, ficha, resumen, vía de impacto con alcance y evidencia con semáforo</div>
+  <div class="archivo">Genera<br><span class="azul">AAAA MM DD - Preparatoria CCI.pptx</span><br><span class="azul">sintesis.csv</span> <span class="chico">(caché, 4 cols)</span></div>
+</div>
+
+<!-- Flechas entre tarjetas -->
+<div class="abs flecha" style="left:324px; top:540px; width:31px;">→</div>
+<div class="abs flecha" style="left:631px; top:540px; width:31px;">→</div>
+<div class="abs flecha" style="left:937px; top:540px; width:31px;">→</div>
+<div class="abs flecha" style="left:1244px; top:540px; width:31px;">→</div>
+<div class="abs flecha" style="left:1550px; top:540px; width:31px;">→</div>
+
+<!-- Azure / local -->
+<div class="abs flecha" style="left:478px; top:722px; width:30px;">↕</div>
+<div class="abs flecha" style="left:1091px; top:722px; width:30px;">↕</div>
+<div class="abs flecha" style="left:1704px; top:722px; width:30px;">↕</div>
+<div class="abs azure" style="left:358px; top:756px; width:270px; height:48px;"><b>Azure</b>&nbsp;· esfuerzo medio</div>
+<div class="abs local" style="left:51px; top:756px; width:270px; height:48px;">Local, sin API</div>
+<div class="abs local" style="left:664px; top:756px; width:270px; height:48px;">Local, sin API</div>
+<div class="abs azure" style="left:971px; top:756px; width:270px; height:48px;"><b>Azure</b>&nbsp;· esfuerzo medio</div>
+<div class="abs local" style="left:1277px; top:756px; width:270px; height:48px;">Local, sin API</div>
+<div class="abs azure" style="left:1584px; top:756px; width:270px; height:48px;"><b>Azure</b>&nbsp;· esfuerzo bajo</div>
+
+<!-- 04.00 -->
+<div class="abs barra" style="left:51px; top:818px; width:1803px; height:42px;">04.00 Ejecutar todo</div>
+<div class="abs panel" style="left:51px; top:870px; width:1803px; height:192px;">
+  <ol class="pasos">
+    <li><b>Corre 04.01 → 04.06 en orden</b>, cada uno en un kernel nuevo con el Python de <span class="azul">.venv</span>; no modifica los notebooks y se detiene en el primer fallo.</li>
+    <li><b>Solo lo nuevo llama a Azure:</b> cada respuesta se guarda con una huella (PDF + reglas + mensaje); si nada cambió, sale de <span class="azul">fichas.csv</span>, <span class="azul">alertas_preguntas.csv</span> o <span class="azul">sintesis.csv</span>.</li>
+    <li><b>Cuenta los documentos nuevos</b> (huella del PDF que no estaba en fichas.csv) y lee la línea “Uso de Azure” del 04.02, 04.04 y 04.06.</li>
+    <li><b>Anota una fila por notebook</b> en el histórico: duración, documentos, filas del Excel, llamadas y tokens. Oculta los valores del .env si aparecen en un error.</li>
+  </ol>
+  <div class="abs archivo" style="left:1498px; top:12px; width:292px; height:168px; display:flex; flex-direction:column; justify-content:center; text-align:center; font-size:18px;">
+    Genera<br><span class="azul">4. Preparatoria CCI_<br>historico_ejecuciones.xlsx</span>13 columnas
+  </div>
+</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- LÁMINA 2: DETALLE 04.01 – 04.03                                -->
+<!-- ============================================================ -->
+<div class="lamina">
+<div class="abs titulo"><h1>4. Preparatoria CCI <small>· detalle 04.01 a 04.03</small></h1></div>
+
+<div class="abs cabeza" style="left:51px; top:156px; width:583px; height:56px;">04.01 Documentos</div>
+<div class="abs cabeza" style="left:661px; top:156px; width:583px; height:56px;">04.02 Ficha de documentos</div>
+<div class="abs cabeza" style="left:1271px; top:156px; width:583px; height:56px;">04.03 Cruce con registros</div>
+
+<div class="abs detalle" style="left:51px; top:222px; width:583px; height:836px;">
+  <h3><span class="etiqueta et-local">Local</span> Qué hace</h3>
+  <ul>
+    <li>Recorre cada subcarpeta de <code>data/raw/4. Preparatoria CCI/</code>: cada una es una sesión. Lista solo los <b>.pdf</b>; los demás archivos se ignoran y se informan.</li>
+    <li><b>Fecha de la sesión</b>: sale del nombre de la carpeta (“04 de diciembre de 2026”).</li>
+    <li><b>No. en la agenda</b>: sale del prefijo del archivo (“02.”). Si falta, se avisa en el 04.05.</li>
+    <li>Con <b>pymupdf</b> extrae el texto de cada página y lo marca con <code>[PÁGINA n]</code>.</li>
+    <li><b>Escaneado</b>: si el PDF tiene menos de 200 caracteres por página en promedio, renderiza cada página como JPG a 130 dpi en <code>paginas/&lt;sesión&gt;/&lt;documento&gt;/</code>. Las imágenes se rehacen solo si faltan.</li>
+    <li><b>Huella</b>: SHA-256 del archivo. Identifica el documento en todo el paso; si el PDF no cambia, los notebooks siguientes reutilizan sus respuestas.</li>
+  </ul>
+  <h3>Controles</h3>
+  <ul>
+    <li>Carpeta sin fecha reconocible, documento sin número y números repetidos en una sesión.</li>
+  </ul>
+  <h3>Lee → escribe</h3>
+  <ul>
+    <li>Lee los PDF de todas las sesiones, en cada corrida.</li>
+    <li>Escribe <code>documentos.csv</code> (10 columnas): sesión, fecha, número, archivo, huella, páginas, caracteres, escaneado, carpeta de imágenes y texto.</li>
+  </ul>
+  <h3>Parámetros que se pueden mover</h3>
+  <ul>
+    <li><code>minimo_caracteres_por_pagina = 200</code> y <code>dpi_imagenes = 130</code>.</li>
+  </ul>
+  <div class="cifra">Hoy: 63 documentos de 11 sesiones, 7 escaneados. <b>~1,6 s por documento</b>; unos 10 s por corrida porque relee todos los PDF.</div>
+</div>
+
+<div class="abs detalle" style="left:661px; top:222px; width:583px; height:836px;">
+  <h3><span class="etiqueta et-azure">Azure</span> Qué hace</h3>
+  <ul>
+    <li>Una llamada por documento nuevo, con salida estructurada (Pydantic <code>Ficha</code>) y listas cerradas del Excel institucional y del Input CCI.</li>
+    <li><b>Mensaje</b>: las reglas (sistema) + sesión, número y nombre del archivo + <b>el texto completo</b> o, si es escaneado, <b>todas las páginas como imágenes</b>.</li>
+    <li><b>Extrae</b>: tipo de documento, nombre, país, riesgo, producto y producto agrupado, monto, financiamiento verde, CT, agenda, aporte al desarrollo y dudas.</li>
+    <li><b>Columna Operación</b>: en IDO y aprobaciones, objetivo, justificación, descripción, componentes y <b>vía de impacto</b> con niveles [P] productos → [RI] inicial → [RIn] intermedio → [RF] final. En los demás tipos: antecedentes, justificación y solicitud.</li>
+    <li><b>Regla del producto [P]</b>: si financia a un intermediario, el financiamiento colocado; si el cliente ejecuta, las obras o servicios. Nunca el instrumento.</li>
+  </ul>
+  <h3>Caché</h3>
+  <ul>
+    <li><code>huella_mensaje_ficha</code> = SHA-256 de <b>reglas</b> + encabezado + huella del PDF. Guarda después de cada respuesta.</li>
+    <li>Si se cambia <b>cualquier palabra</b> de <code>reglas</code>, todos los documentos se vuelven a leer, y las respuestas viejas se borran del CSV.</li>
+  </ul>
+  <h3>Lee → escribe</h3>
+  <ul>
+    <li><code>documentos.csv</code> → <code>fichas.csv</code> (+14 = 24 columnas).</li>
+  </ul>
+  <h3>Parámetros</h3>
+  <ul>
+    <li>Esfuerzo de razonamiento <b>medio</b>, hasta 12.000 tokens de salida. <code>documento_a_revisar</code> para ver una ficha.</li>
+  </ul>
+  <div class="cifra"><b>~22 s y ~46.000 tokens de entrada por documento</b> (promedio de 39 documentos nuevos).</div>
+</div>
+
+<div class="abs detalle" style="left:1271px; top:222px; width:583px; height:836px;">
+  <h3><span class="etiqueta et-local">Local</span> Fuentes que cruza</h3>
+  <ul>
+    <li><b>Input CCI del paso 2</b> (<code>idos_concepto.csv</code>): evidencia, factores (recomendaciones), decisión y concepto (el aprobado o, si falta, el borrador de Azure).</li>
+    <li><b>Input CCI histórico</b> (<code>Input CCI.xlsx</code>, hoja IDOs-Soberanos): lo mismo, para IDOs anteriores al flujo. Si un IDO está en los dos, gana el paso 2.</li>
+    <li><b>Preparatorias anteriores</b> (<code>Preparación CCI y CFE - VPE y GPID.xlsx</code>, hojas CCI-2026 y CCI-2025): fecha, aprendizajes, recomendaciones (con semáforo si lo tienen), alertas y preguntas.</li>
+    <li><b>Insumos Evid+Recom</b> (Word en <code>reports/</code> y <code>data/processed/3…</code>): para sugerir la Retroalimentación DADMI.</li>
+  </ul>
+  <h3>Regla del cruce (nombre y país)</h3>
+  <ul>
+    <li>Compara palabras distintivas: sin tildes, números ni palabras genéricas (programa, banco, línea, crédito, países…).</li>
+    <li><b>Cruce</b>: el país coincide (o falta) y comparten ≥ 2 palabras que son ≥ 60% del nombre más corto, o ambos se reducen a la misma palabra.</li>
+    <li><b>Posible</b>: ≥ 2 palabras y ≥ 40%. No se usa hasta confirmarlo.</li>
+    <li>En las preparatorias toma la más reciente <b>anterior</b> a la sesión.</li>
+  </ul>
+  <h3><span class="etiqueta et-mano">A mano</span> ajustes_cruce</h3>
+  <ul>
+    <li>Diccionario en el notebook: por archivo y fuente, el nombre exacto del registro o <code>""</code> para quitar el cruce.</li>
+  </ul>
+  <h3>Lee → escribe</h3>
+  <ul>
+    <li><code>fichas.csv</code> → <code>cruce.csv</code> (+27 = 51 columnas): por fuente, estado, puntaje y campos traídos.</li>
+  </ul>
+  <div class="cifra"><b>&lt; 1 s por documento</b>; ~1,5 s por corrida, casi todo leyendo los Excel.</div>
+</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- LÁMINA 3: DETALLE 04.04 – 04.06                                -->
+<!-- ============================================================ -->
+<div class="lamina">
+<div class="abs titulo"><h1>4. Preparatoria CCI <small>· detalle 04.04 a 04.06</small></h1></div>
+
+<div class="abs cabeza" style="left:51px; top:156px; width:583px; height:56px;">04.04 Alertas y preguntas</div>
+<div class="abs cabeza" style="left:661px; top:156px; width:583px; height:56px;">04.05 Excel Preparatoria</div>
+<div class="abs cabeza" style="left:1271px; top:156px; width:583px; height:56px;">04.06 PPT Preparatoria</div>
+
+<div class="abs detalle" style="left:51px; top:222px; width:583px; height:836px;">
+  <h3><span class="etiqueta et-azure">Azure</span> Qué hace</h3>
+  <ul>
+    <li>Una llamada por documento nuevo. Redacta las columnas <b>Q. Alertas</b> (1 a 4: calificaciones, covenants, categoría ambiental y social, brechas, cambios frente a lo visto antes) y <b>R. Preguntas</b> (frase de priorización + 2 o 3 preguntas para el ejecutivo).</li>
+    <li><b>Mensaje</b>: reglas + [FICHA] (tipo, operación, producto, monto y resumen del 04.02) + [INPUT CCI] (evidencia, recomendaciones, decisión, concepto) + [PREPARATORIA ANTERIOR] (alertas y preguntas) + <b>el documento completo otra vez</b> (texto o todas las imágenes).</li>
+    <li>Solo usa los cruces con estado “cruce” o “ajuste manual”.</li>
+  </ul>
+  <h3>Caché</h3>
+  <ul>
+    <li><code>huella_mensaje_comentarios</code> = SHA-256 de reglas + contexto + huella del PDF.</li>
+    <li>Se vuelve a redactar si cambian sus reglas, <b>la ficha del 04.02</b> (incluido el resumen de Operación) o el cruce. Por eso un cambio de reglas en el 04.02 se paga dos veces.</li>
+  </ul>
+  <h3>Lee → escribe</h3>
+  <ul>
+    <li><code>cruce.csv</code> + texto de <code>documentos.csv</code> → <code>alertas_preguntas.csv</code> (+5 = 56 columnas; alertas y preguntas en JSON).</li>
+  </ul>
+  <h3>Parámetros</h3>
+  <ul>
+    <li>Esfuerzo <b>medio</b>, hasta 12.000 tokens de salida. <code>documento_a_revisar</code> muestra el contexto sin llamar a Azure.</li>
+  </ul>
+  <div class="cifra"><b>~16 s y ~46.000 tokens de entrada por documento</b>: casi lo mismo que el 04.02, porque el documento va entero.</div>
+</div>
+
+<div class="abs detalle" style="left:661px; top:222px; width:583px; height:836px;">
+  <h3><span class="etiqueta et-local">Local</span> Qué hace</h3>
+  <ul>
+    <li>Arma <code>data/processed/4. Preparatoria CCI.xlsx</code> con las hojas <b>Preparatoria CCI</b> y <b>Listas</b>, desplegables (tipo, riesgo, producto agrupado, FV, 1/0), filas ordenadas por fecha y No., y <code>D2</code> inmovilizada.</li>
+    <li>A, B: fecha y No. (04.01). C, E–N: ficha (04.02). Q, R: alertas y preguntas (04.04).</li>
+    <li><b>O, P en IDO y aprobación</b>: evidencia y factores del Input CCI; si no está, lo de la última preparatoria; si no hay nada, vacías.</li>
+    <li><b>O en renovaciones, dispensas y demás</b>: el aporte al desarrollo del 04.02; P vacía.</li>
+  </ul>
+  <h3>Columna Revisar</h3>
+  <ul>
+    <li>Textos redactados con LLM, dudas de la lectura, PDF escaneado, cruces “posible” no usados, origen de O y P, semáforo pendiente, insumo Evid+Recom (sugiere DADMI = 1) y DADMI por completar.</li>
+  </ul>
+  <h3><span class="etiqueta et-mano">A mano</span> después del Excel</h3>
+  <ul>
+    <li><b>D. Retroalimentación DADMI</b> (queda vacía).</li>
+    <li><b>Semáforo</b> de las recomendaciones: se copian sin colores (salvo las que ya los traían de una preparatoria anterior).</li>
+    <li>Copiar las filas al Excel institucional: este archivo no lo modifica.</li>
+  </ul>
+  <h3>Lee → escribe</h3>
+  <ul>
+    <li><code>alertas_preguntas.csv</code> → <code>4. Preparatoria CCI.xlsx</code> (20 columnas, todas las sesiones).</li>
+  </ul>
+  <div class="cifra"><b>&lt; 1 s</b>. Se reemplaza completo en cada corrida.</div>
+</div>
+
+<div class="abs detalle" style="left:1271px; top:222px; width:583px; height:836px;">
+  <h3><span class="etiqueta et-azure">Azure</span> Qué hace</h3>
+  <ul>
+    <li>Toma las filas de la <b>sesión más reciente</b> del Excel (<code>sesion = None</code>, o una fecha). Una llamada por operación, con la plantilla de su tipo (<code>PLANTILLAS</code>).</li>
+    <li><b>IDO y aprobación</b>: ficha, objetivo, justificación, descripción, componentes, vía de impacto con nivel, <b>alcance</b> (habilitadora o hasta qué resultado, según el documento y la teoría de cambio, sin mirar la medición), marca de medición por etapa, condiciones, aprendizajes, confianza y recomendaciones con <b>semáforo</b>. Dos diapositivas.</li>
+    <li><b>Renovación y revisión</b>: periodo, objetivo, solicitud, destino, favorables, seguimiento y aporte. <b>Enmienda, dispensa y otros</b>: antecedentes, solicitud, justificación y recomendación.</li>
+  </ul>
+  <h3>Qué parte del documento envía</h3>
+  <ul>
+    <li>IDO y aprobación: siempre <b>el documento completo</b> (≤ 200.000 caracteres), para el alcance, la medición y el semáforo.</li>
+    <li>Demás tipos: los primeros 30.000 caracteres, o las 6 primeras páginas si es escaneado.</li>
+  </ul>
+  <h3>Semáforo</h3>
+  <ul>
+    <li>Primero el de la preparatoria anterior; si no hay, Azure lo propone contra el documento; sin texto del documento, va sin semáforo.</li>
+  </ul>
+  <h3>Dibujo y caché</h3>
+  <ul>
+    <li>python-pptx con el diseño CAF; mide el texto con las fuentes de PowerPoint y lo que no cabe pasa a las notas.</li>
+    <li>Caché <code>sintesis.csv</code> (huella, plantilla, operación, respuesta JSON). Esfuerzo <b>bajo</b>, 6.000 tokens de salida.</li>
+  </ul>
+  <div class="cifra"><b>~10–20 s por operación</b>; ~6.000 tokens en renovaciones y ~35.000 en IDO y aprobaciones (documento completo). La PPT se reemplaza en cada corrida.</div>
+</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- LÁMINA 4: COSTO, PASOS MANUALES Y MEJORAS                      -->
+<!-- ============================================================ -->
+<div class="lamina">
+<div class="abs titulo"><h1>4. Preparatoria CCI <small>· tiempo, costo y qué se puede mejorar</small></h1></div>
+
+<div class="abs cabeza" style="left:51px; top:156px; width:700px; height:56px;">Dónde se va el tiempo y el costo</div>
+<div class="abs detalle" style="left:51px; top:222px; width:700px; height:470px;">
+  <table class="t">
+    <tr><th>Notebook</th><th style="text-align:right">s / documento</th><th style="text-align:right">Tokens entrada / doc.</th></tr>
+    <tr><td>04.01 Documentos</td><td class="n">1,6</td><td class="n">0</td></tr>
+    <tr><td><b>04.02 Ficha</b></td><td class="n"><b>21,9</b></td><td class="n"><b>46.000</b></td></tr>
+    <tr><td>04.03 Cruce</td><td class="n">0,4</td><td class="n">0</td></tr>
+    <tr><td><b>04.04 Alertas y preguntas</b></td><td class="n"><b>16,4</b></td><td class="n"><b>46.000</b></td></tr>
+    <tr><td>04.05 Excel</td><td class="n">0,2</td><td class="n">0</td></tr>
+    <tr><td>04.06 PPT (por operación)</td><td class="n">~10</td><td class="n">6.000–35.000</td></tr>
+    <tr class="total"><td>Total por documento nuevo</td><td class="n">~40–50</td><td class="n">~100.000–120.000</td></tr>
+  </table>
+  <p class="nota" style="margin-top:10px;">Promedios del histórico: 9 corridas y 39 documentos nuevos entre el 9 y el 30 de noviembre de 2026; el 04.06 solo tiene una corrida registrada. Las salidas son pequeñas (≈ 800 tokens por documento): <b>el costo está en la entrada</b>, y el 99% de esos tokens está en el 04.02 y el 04.04, que envían el mismo documento completo.</p>
+</div>
+
+<div class="abs cabeza" style="left:51px; top:706px; width:700px; height:56px;">Lo que sigue siendo manual</div>
+<div class="abs detalle" style="left:51px; top:772px; width:700px; height:286px;">
+  <ul>
+    <li><span class="etiqueta et-mano">Antes</span> Crear la carpeta de la sesión con los PDF numerados y cerrar los notebooks en Positron.</li>
+    <li><span class="etiqueta et-mano">04.03</span> Revisar los cruces “posible” y confirmarlos en <code>ajustes_cruce</code>.</li>
+    <li><span class="etiqueta et-mano">Excel</span> Validar lo que dice Revisar, llenar DADMI y el semáforo, y copiar las filas al Excel institucional.</li>
+    <li><span class="etiqueta et-mano">PPT</span> Validar alcance, marcas de medición, alerta principal y semáforo propuesto (están en las notas). Las ediciones a mano se pierden si se vuelve a correr: guardarlas con otro nombre.</li>
+  </ul>
+</div>
+
+<div class="abs cabeza" style="left:778px; top:156px; width:1076px; height:56px;">Oportunidades de mejora</div>
+<div class="abs detalle" style="left:778px; top:222px; width:1076px; height:836px; padding-top:10px;">
+  <table class="t">
+    <tr><th style="width:34%">Idea</th><th>Qué ganaría y qué cuidar</th><th style="width:86px">Impacto</th><th style="width:86px">Esfuerzo</th></tr>
+    <tr><td><b>1. No enviar el documento dos veces</b> (04.02 y 04.04)</td><td>Unir las dos llamadas, o que el 04.04 reciba solo la ficha y las secciones de riesgos, covenants y categoría AyS. Bajaría cerca de 40% los tokens y el tiempo. Cuidar que las alertas no pierdan cifras.</td><td class="alto">Alto</td><td class="medio">Medio</td></tr>
+    <tr><td><b>2. Llamadas en paralelo</b></td><td>Hoy se espera a Azure documento por documento. Enviar 3 o 4 a la vez (<code>llm.batch</code> con <code>max_concurrency</code>) bajaría ~8 min a ~2–3 min por sesión, con el mismo costo. Cuidar los límites de tasa de Azure.</td><td class="alto">Alto</td><td class="bajo">Bajo</td></tr>
+    <tr><td><b>3. Que un cambio de reglas no relea todo</b></td><td>Separar las reglas del 04.02 por tipo (IDO y aprobación vs. renovaciones) y que la huella use solo las de su tipo; y no borrar del CSV las respuestas viejas. Evita relecturas de ~800.000 tokens como la de la vía de impacto.</td><td class="alto">Alto</td><td class="medio">Medio</td></tr>
+    <tr><td><b>4. Cortar la cascada 04.02 → 04.04</b></td><td>La huella del 04.04 incluye el resumen de Operación: cualquier cambio de redacción en el 04.02 vuelve a llamar al 04.04. Usar solo tipo, nombre, producto y monto.</td><td class="medio">Medio</td><td class="bajo">Bajo</td></tr>
+    <tr><td><b>5. Escaneados más livianos</b></td><td>Se envían todas las páginas como imágenes, dos veces. Limitar las páginas, bajar los dpi o pasar OCR local una sola vez en el 04.01.</td><td class="medio">Medio</td><td class="medio">Medio</td></tr>
+    <tr><td><b>6. Semáforo del 04.06: solo lo necesario</b></td><td>Para proponer el semáforo va el documento completo (hasta 200.000 caracteres). Bastaría con componentes, matriz de indicadores y condiciones.</td><td class="medio">Medio</td><td class="bajo">Bajo</td></tr>
+    <tr><td><b>7. Esfuerzo bajo en extracciones simples</b></td><td>Probar esfuerzo bajo en el 04.02 para renovaciones y dispensas, y comparar fichas.</td><td class="bajo">Bajo</td><td class="bajo">Bajo</td></tr>
+    <tr><td><b>8. Semáforo de Azure al Excel</b></td><td>El 04.05 corre antes que el 04.06; podría leer <code>sintesis.csv</code> y anotar el semáforo propuesto, marcado en Revisar para validar.</td><td class="medio">Medio</td><td class="bajo">Bajo</td></tr>
+    <tr><td><b>9. Cruce más robusto</b></td><td>Cruzar por código de operación si los documentos lo traen, y llevar <code>ajustes_cruce</code> a un CSV para no editar el notebook.</td><td class="medio">Medio</td><td class="medio">Medio</td></tr>
+    <tr><td><b>10. Código compartido al paquete</b></td><td>Cliente de Azure, lectura de CSV, conteo de uso y armado de mensajes se repiten en 04.02, 04.04 y 04.06; pasarlos a <code>caf_input_cci_preparatoria/</code>, como pide AGENTS.md.</td><td class="bajo">Bajo</td><td class="medio">Medio</td></tr>
+    <tr><td><b>11. No pisar la PPT editada</b></td><td>Si ya existe la presentación de la sesión, guardar la nueva con otra versión en vez de reemplazarla.</td><td class="bajo">Bajo</td><td class="bajo">Bajo</td></tr>
+  </table>
+</div>
+</div>
+
+</body>
+</html>
